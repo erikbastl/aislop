@@ -1,0 +1,201 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+/* --- NAVIGACE A HLAVIČKA --- */
+header {
+    background-color: #007bff; /* Cestovní modrá */
+    color: white;
+    padding: 15px 0;
+    position: sticky; /* Menu zůstane nahoře při posouvání */
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+nav h1 {
+    font-size: 1.8em;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffd700; /* Zlatá při najetí myší */
+}
+
+/* --- TLAČÍTKA --- */
+.button, .button-small {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.button {
+    background-color: #ff9900; /* Oranžová pro CTA */
+    padding: 12px 30px;
+    font-size: 1.1em;
+}
+
+.button:hover {
+    background-color: #cc7a00;
+}
+
+.button-small {
+    background-color: #007bff; 
+    padding: 8px 15px;
+    font-size: 0.9em;
+    margin-top: 15px;
+}
+
+.button-small:hover {
+    background-color: #0056b3;
+}
+
+/* --- HERO SEKCE --- */
+#hero {
+    background-color: #0056b3; /* Tmavší modrá */
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    height: 70vh; /* Dostatečná výška pro úvodní dojem */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#hero h2 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+}
+
+#hero p {
+    font-size: 1.3em;
+    margin-bottom: 40px;
+}
+
+/* --- OBSAHOVÉ SEKCE --- */
+.content-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.content-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: #007bff;
+}
+
+.alternate-bg {
+    background-color: #e9ecef; /* Světle šedé pozadí pro střídání sekcí */
+    padding: 60px 20px;
+}
+
+/* --- MŘÍŽKA DESTINACÍ (Flexbox) --- */
+.destinations-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    flex: 1 1 300px; 
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Jemný efekt při najetí myší */
+}
+
+.card h3 {
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+/* --- PATIČKA --- */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* --- RESPONSIVITA (Media Query pro menší obrazovky) --- */
+@media (max-width: 768px) {
+    /* Mění rozložení karet z řádku na sloupec */
+    .destinations-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 400px;
+    }
+
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        margin-top: 15px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    nav ul li {
+        margin: 0;
+    }
+    
+    #hero h2 {
+        font-size: 2.5em;
+    }
+}
